@@ -1,4 +1,4 @@
-+<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
@@ -161,8 +161,7 @@
             font-size: 0.9rem;
             color: var(--gold);
         }
-
-                .quick-highlights {
+        .quick-highlights {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
@@ -205,7 +204,7 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
@@ -238,34 +237,6 @@
             color: var(--gold-bright);
             text-align: center;
             background: #10131c;
-        }
-
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 999;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.92);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal img {
-            max-width: 90%;
-            max-height: 85vh;
-            border: 2px solid var(--gold);
-            border-radius: 10px;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 30px;
-            font-size: 2.5rem;
-            color: var(--gold-bright);
-            cursor: pointer;
-            font-weight: bold;
         }
 
         .features {
@@ -304,6 +275,92 @@
             line-height: 1.6;
         }
 
+        /* قسم متطلبات التشغيل */
+        .specs-section {
+            padding: 60px 8%;
+            background: var(--bg-dark);
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .spec-box {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: 14px;
+            padding: 25px;
+        }
+
+        .spec-box.recommended {
+            border: 2px solid var(--gold-bright);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .spec-box h3 {
+            color: var(--gold-bright);
+            font-size: 1.4rem;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .spec-list {
+            list-style: none;
+        }
+
+        .spec-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .spec-list li strong {
+            color: var(--text-light);
+        }
+
+        .graphics-note {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 85vh;
+            border: 2px solid var(--gold);
+            border-radius: 10px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: var(--gold-bright);
+            cursor: pointer;
+            font-weight: bold;
+        }
+
         .toast-msg {
             visibility: hidden;
             min-width: 280px;
@@ -339,12 +396,17 @@
             font-size: 0.9rem;
         }
 
+        @media (max-width: 850px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
         @media (max-width: 600px) {
             .brand-title { font-size: 1.2rem; }
             .hero h1 { font-size: 2.1rem; }
             .download-btn { font-size: 1.1rem; padding: 14px 30px; }
             .quick-highlights { border-radius: 16px; padding: 15px; gap: 10px; }
             .highlight-dot { display: none; }
+            .gallery-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -439,6 +501,33 @@
         </div>
     </section>
 
+    <section class="specs-section">
+        <h2 class="section-title" data-i18n="specsTitle">متطلبات التشغيل (PC)</h2>
+        <div class="specs-grid">
+            <div class="spec-box">
+                <h3 data-i18n="minTitle">⚙️ الحد الأدنى (Minimum)</h3>
+                <ul class="spec-list">
+                    <li><strong data-i18n="osLabel">النظام:</strong> Windows 10 (64-bit)</li>
+                    <li><strong data-i18n="cpuLabel">المعالج:</strong> Intel Core i5-8400 / Ryzen 5 2600</li>
+                    <li><strong data-i18n="ramLabel">الرامات:</strong> 8 GB RAM</li>
+                    <li><strong data-i18n="gpuLabel">كارت الشاشة:</strong> NVIDIA GTX 1060 (6GB) / RX 580</li>
+                    <li><strong data-i18n="storageLabel">المساحة:</strong> 5 GB</li>
+                </ul>
+            </div>
+            <div class="spec-box recommended">
+                <h3 data-i18n="recTitle">🚀 الموصى به (Ultra / 4K)</h3>
+                <ul class="spec-list">
+                    <li><strong data-i18n="osLabel2">النظام:</strong> Windows 10 / 11 (64-bit)</li>
+                    <li><strong data-i18n="cpuLabel2">المعالج:</strong> Intel Core i7-10700K / Ryzen 7 3700X</li>
+                    <li><strong data-i18n="ramLabel2">الرامات:</strong> 16 GB RAM</li>
+                    <li><strong data-i18n="gpuLabel2">كارت الشاشة:</strong> NVIDIA RTX 2060 / RTX 3060</li>
+                    <li><strong data-i18n="storageLabel2">المساحة:</strong> 8 GB SSD</li>
+                </ul>
+            </div>
+        </div>
+        <p class="graphics-note" data-i18n="graphicsNote">✨ تتضمن اللعبة إعدادات جرافيك متعددة (Low - Medium - High - Ultra) لتناسب جميع الأجهزة.</p>
+    </section>
+
     <div id="imgModal" class="modal" onclick="closeModal()">
         <span class="modal-close">&times;</span>
         <img id="modalImg" src="" alt="Preview">
@@ -478,6 +567,15 @@
                 f3Desc: "تفاعل مع الجماهير، تابع الترند والصحافة، وشارك في المؤتمرات الصحفية بعد كل مباراة.",
                 f4Title: "🌐 تحديات الأونلاين",
                 f4Desc: "أضف أصدقاءك عبر الـ ID الخاص بهم ونافس لاعبين حقيقيين لرفع تصنيفك.",
+                specsTitle: "متطلبات التشغيل (PC)",
+                minTitle: "⚙️ الحد الأدنى (Minimum)",
+                recTitle: "🚀 الموصى به (Ultra / 4K)",
+                osLabel: "النظام:", osLabel2: "النظام:",
+                cpuLabel: "المعالج:", cpuLabel2: "المعالج:",
+                ramLabel: "الرامات:", ramLabel2: "الرامات:",
+                gpuLabel: "كارت الشاشة:", gpuLabel2: "كارت الشاشة:",
+                storageLabel: "المساحة:", storageLabel2: "المساحة:",
+                graphicsNote: "✨ تتضمن اللعبة إعدادات جرافيك متعددة (Low - Medium - High - Ultra) لتناسب جميع الأجهزة.",
                 footerText: "© 2026 Royal Football. جميع الحقوق محفوظة."
             },
             en: {
@@ -507,6 +605,15 @@
                 f3Desc: "Engage with fans, follow trending news, and attend post-match press conferences.",
                 f4Title: "🌐 Online Challenges",
                 f4Desc: "Add friends via their Player ID and compete against real players to climb the ranks.",
+                specsTitle: "System Requirements (PC)",
+                minTitle: "⚙️ Minimum Specs",
+                recTitle: "🚀 Recommended (Ultra / 4K)",
+                osLabel: "OS:", osLabel2: "OS:",
+                cpuLabel: "CPU:", cpuLabel2: "CPU:",
+                ramLabel: "RAM:", ramLabel2: "RAM:",
+                gpuLabel: "GPU:", gpuLabel2: "GPU:",
+                storageLabel: "Storage:", storageLabel2: "Storage:",
+                graphicsNote: "✨ Includes scalable graphics presets (Low - Medium - High - Ultra) for all PCs.",
                 footerText: "© 2026 Royal Football. All rights reserved."
             },
             zh: {
@@ -536,6 +643,15 @@
                 f3Desc: "与球迷互动，关注热门趋势，并在每场比赛后参加新闻发布会。",
                 f4Title: "🌐 在线挑战",
                 f4Desc: "通过玩家 ID 添加好友，与真实玩家竞技以提升你的排名。",
+                specsTitle: "系统配置要求 (PC)",
+                minTitle: "⚙️ 最低配置 (Minimum)",
+                recTitle: "🚀 推荐配置 (Ultra / 4K)",
+                osLabel: "系统:", osLabel2: "系统:",
+                cpuLabel: "处理器:", cpuLabel2: "处理器:",
+                ramLabel: "内存:", ramLabel2: "内存:",
+                gpuLabel: "显卡:", gpuLabel2: "显卡:",
+                storageLabel: "存储空间:", storageLabel2: "存储空间:",
+                graphicsNote: "✨ 游戏内置多档画质选项 (低 - 中 - 高 - 极致)，适配各类配置。",
                 footerText: "© 2026 Royal Football. 版权所有。"
             },
             ja: {
@@ -565,6 +681,15 @@
                 f3Desc: "ファンと交流し、トレンドニュースを追い、試合後の記者会見に参加しよう。",
                 f4Title: "🌐 オンラインチャレンジ",
                 f4Desc: "プレイヤーIDでフレンドを追加し、世界中のプレイヤーと競い合ってランクを上げよう。",
+                specsTitle: "動作環境 (PC)",
+                minTitle: "⚙️ 最低動作環境 (Minimum)",
+                recTitle: "🚀 推奨動作環境 (Ultra / 4K)",
+                osLabel: "OS:", osLabel2: "OS:",
+                cpuLabel: "CPU:", cpuLabel2: "CPU:",
+                ramLabel: "メモリ:", ramLabel2: "メモリ:",
+                gpuLabel: "GPU:", gpuLabel2: "GPU:",
+                storageLabel: "ストレージ:", storageLabel2: "ストレージ:",
+                graphicsNote: "✨ すべてのPCに対応するグラフィック設定 (Low - Medium - High - Ultra) を搭載。",
                 footerText: "© 2026 Royal Football. All rights reserved."
             }
         };
